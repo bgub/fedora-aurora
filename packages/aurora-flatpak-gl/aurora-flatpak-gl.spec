@@ -17,9 +17,9 @@
 #
 # Source10 is mandatory. scripts/build-rpm builds it for both supported
 # runtimes (or consumes AURORA_FLATPAK_GL_REPO_TAR). Never publish settings alone.
-%{!?commit:%global commit 6e98bc6c8765cdc25fcf0a51d140827123203449}
+%{!?commit:%global commit ec37c220aa36b1563fee2a06a21ea3c4cf5764eb}
 %{!?host_version:%global host_version 27.0.0}
-%{!?host_release:%global host_release 21%{?dist}.aurora}
+%{!?host_release:%global host_release 22%{?dist}.aurora}
 %global shortcommit %{sub %{commit} 1 12}
 %global debug_package %{nil}
 %global __requires_exclude_from ^%{_datadir}/aurora-flatpak-gl/
@@ -104,6 +104,9 @@ fi
 %{_datadir}/aurora-flatpak-gl/
 
 %changelog
+* Mon Dec 28 2026 DjDeveloperr <hey@djdev.me> - 27.0.0-22
+- Pin Mesa at ec37c220aa36 (aurora-wip).
+
 * Thu Dec 24 2026 Erik Bourget <erik@ebourget.net> - 27.0.0-21
 - Pin Mesa at 6e98bc6c8765. 64-bit x86 programs get OpenGL in Steam's
   container again; Cyberpunk 2077's launcher stopped with "Failed to create
