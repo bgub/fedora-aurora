@@ -212,7 +212,7 @@ fi
 # RPM phases use separate shells. meson test rebuilds the always-stale Git
 # header, so retain the archive identity here as well as in the build phase.
 export MESA_GIT_SHA1_OVERRIDE=%{commit}
-meson test -C build --print-errorlogs --num-processes 4
+meson test -C build --print-errorlogs --num-processes 4 --timeout-multiplier %{?mesa_test_timeout_multiplier}%{!?mesa_test_timeout_multiplier:4}
 
 %install
 DESTDIR=%{buildroot} meson install -C build --no-rebuild

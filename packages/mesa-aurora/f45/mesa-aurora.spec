@@ -214,7 +214,7 @@ fi
 # header, so retain the archive identity here as well as in the build phase.
 export MESA_GIT_SHA1_OVERRIDE=%{commit}
 # Permit slower builders to extend the deadline without skipping any tests.
-meson test -C build --print-errorlogs --num-processes 4 --timeout-multiplier %{?mesa_test_timeout_multiplier}%{!?mesa_test_timeout_multiplier:1}
+meson test -C build --print-errorlogs --num-processes 4 --timeout-multiplier %{?mesa_test_timeout_multiplier}%{!?mesa_test_timeout_multiplier:4}
 
 %install
 DESTDIR=%{buildroot} meson install -C build --no-rebuild
